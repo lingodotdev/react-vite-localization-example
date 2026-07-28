@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "files": {
+    "src/i18n/messages/de.jsonc": {
+      "sha256": "b1a5184cd675037e8439eff0995503bfc0c1e9840bfa05be6aedbce34957592d"
+    },
+    "src/i18n/messages/en.jsonc": {
+      "sha256": "e550b159717c36cc01fe77afa2400a6932079c7e7d7d2b41b879f4c6f86da230"
+    },
+    "src/i18n/messages/es.jsonc": {
+      "sha256": "158283b318c35732a31caa2a4cdd0bee4eab9ed53d44c7e0b3a2d9c6c1438ae2"
+    },
+    "src/i18n/messages/fr.jsonc": {
+      "sha256": "dca7cf322dea05a3fac3d26554fba2e98c556a76e415660e372a994e12eff7f2"
+    }
+  }
+}
