@@ -16,7 +16,7 @@ Demonstrates localizing a React + Vite app at the **source level** with the [Lin
 ## Quick start
 
 ```bash
-npm install
+pnpm install
 
 # Authenticate and link this repo to your engine
 lingo login
@@ -29,7 +29,7 @@ lingo extract
 lingo push --wait
 
 # 3. Run it
-npm run dev
+pnpm dev
 ```
 
 Catalogs are committed under `src/i18n/messages/`. This repo ships fully translated. After you add or edit an `l.text(...)` call, re-run `lingo extract` then `lingo push --wait`. To bootstrap a brand-new locale, add it to `.lingo/config.json` and run `lingo push --backfill-missing`.
