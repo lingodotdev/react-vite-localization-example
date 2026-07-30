@@ -10,7 +10,7 @@ Demonstrates localizing a React + Vite app at the **source level** with the [Lin
 - `src/main.tsx` — `LingoProvider` + a locale switcher that loads the active catalog
 - `src/i18n/messages.ts` — loads the matching locale's JSONC into the provider
 - `src/i18n/messages/*.jsonc` — extracted (`en`) and translated (`es`/`fr`/`de`) catalogs
-- `lingo.d.ts` — generated types that make `context` required at compile time
+- `lingo.d.ts` — generated declarations that narrow `l.text()` to the extracted strings and their contexts
 - `.lingo/config.json` — Lingo.dev CLI configuration
 
 ## Quick start
@@ -40,10 +40,10 @@ Strings live in code, not in translation files:
 
 ```tsx
 const l = useLingo();
-<p>{l.text("Track every expense, in every currency.", { context: "Hero tagline" })}</p>
+<p>{l.text("Track every expense, in every currency.", { context: "Hero tagline" })}</p>;
 ```
 
-`lingo extract` scans the source, hashes each `(source + context)` pair into a stable key, and writes `src/i18n/messages/en.jsonc` plus `lingo.d.ts` (which makes `context` a required argument — TypeScript fails the build if you forget it). `lingo push` translates the catalog into `src/i18n/messages/<locale>.jsonc`.
+`lingo extract` scans the source, hashes each `(source + context)` pair into a stable key, and writes `src/i18n/messages/en.jsonc` plus `lingo.d.ts`. `context` is a required argument either way — what the generated declarations add is narrowing: `l.text()` only accepts strings you have extracted, each with the exact context it was extracted under, so a typo in either fails the build. That only works while `lingo.d.ts` is inside the TypeScript program, which is why it is listed in `tsconfig.json`'s `include`. `lingo push` translates the catalog into `src/i18n/messages/<locale>.jsonc`.
 
 At runtime, `src/i18n/messages.ts` loads the active locale's catalog (`import.meta.glob`) and `LingoProvider` serves it to `useLingo()`. Switching locale swaps the catalog — no page reload, no route changes required.
 
