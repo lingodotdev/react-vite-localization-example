@@ -17,5 +17,9 @@
     "noFallthroughCasesInSwitch": true,
     "types": ["vite/client"]
   },
-  "include": ["src"]
+  // lingo.d.ts sits at the repo root and is what makes `lingo extract`'s output
+  // type-checked: it narrows l.text() to the extracted strings and their contexts.
+  // Left out of `include`, the declare module never loads and a wrong context
+  // compiles cleanly.
+  "include": ["src", "lingo.d.ts"]
 }
